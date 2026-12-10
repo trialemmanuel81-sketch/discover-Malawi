@@ -122,7 +122,7 @@ PUBLIC_TEMPLATE = """
 </div>
 
 <div class="card business">
-    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Liwonde-Park.jpg?width=800"
+    <img srs="https://commons.wikimedia.org/wiki/Special:FilePath/Elephants_in_Liwonde_National_Park.JPG?width=800
          alt="Liwonde National Park, Malawi"
          loading="lazy">
     <h3>🐘 Liwonde National Park</h3>
@@ -138,13 +138,12 @@ PUBLIC_TEMPLATE = """
 </div>
 
 <div class="card business">
-    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Teeplantage_bei_Thyolo.jpg?width=800"
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tea_Estate.jpg?width=800"
          alt="Tea plantation in Thyolo, Malawi"
          loading="lazy">
     <h3>🍃 Thyolo Tea Estates - Luchenza</h3>
     <p>Endless green tea fields, Satemwa Tea Estate tours, tasting, and scenic drives. Visit the home of Malawi tea near Luchenza, Thyolo.</p>
 </div>
-
 <section id="directory"><h2>Tourism Business Directory</h2>
 <form class="searchrow" method="get" action="/"><input name="q" value="{{q}}" placeholder="Search business, town or service">
 <select name="category"><option value="">All categories</option>{% for cat in categories %}<option value="{{cat}}" {% if category==cat %}selected{% endif %}>{{cat}}</option>{% endfor %}</select><button>Search</button></form>
