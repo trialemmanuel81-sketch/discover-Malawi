@@ -80,7 +80,7 @@ table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left
 .small{font-size:13px;color:#68746d}.badge{display:inline-block;padding:4px 9px;border-radius:20px;background:#e8efe9;color:#0c5a4b;font-size:12px;font-weight:bold}
 .featured{background:#fff2ce;color:#855b12}.warning{background:#fff2d4;padding:13px;border-radius:10px}
 footer{text-align:center;background:#063c35;color:white;padding:25px}
-.hero{background:linear-gradient(90deg,#03231fdd,#03231f66),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;padding:90px 5%;border-radius:18px}
+.hero{background:linear-gradient(90deg,#03231fdd,#03231f66),url(https://commons.wikimedia.org/wiki/Special:FilePath/Dugouts_on_Lake_Malawi.jpg?width=1800
 .hero h1{font-size:clamp(35px,6vw,68px);max-width:750px}.hero p{font-size:18px;max-width:650px}
 .business img{height:190px;width:100%;object-fit:cover;border-radius:12px}
 .searchrow{display:flex;gap:10px}.searchrow input{flex:1}.paybox{background:#fff8e1;border:1px solid #e9b64d;padding:15px;border-radius:12px}
