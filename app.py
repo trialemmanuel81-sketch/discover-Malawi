@@ -98,18 +98,53 @@ PUBLIC_TEMPLATE = """
 <h1>Discover the beauty of Malawi.</h1><p>Explore lakes, mountains, wildlife, culture and unforgettable adventures.</p>
 <a class="btn gold" href="#destinations">Explore Malawi</a> <a class="btn" href="#directory">Find Businesses</a></section>
 
-<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dugouts_on_Lake_Malawi.jpg?width=800"><h3>🏖️ Lake Malawi - Mangochi & Cape Maclear</h3><p>Crystal clear water, white sand beaches, snorkelling, kayaking and island trips to Mumbo Island. Best for honeymoon and family holidays.</p></div>
+<div class="card business">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dugouts_on_Lake_Malawi.jpg?width=800"
+         alt="Traditional dugout canoes on Lake Malawi"
+         loading="lazy">
+    <h3>🏖️ Lake Malawi - Mangochi & Cape Maclear</h3>
+    <p>Crystal clear water, white sand beaches, snorkelling, kayaking and island trips to Mumbo Island. Best for honeymoon and family holidays.</p>
+</div>
 
-<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mulanje_Mountain,_Malawi.jpg?width=800"><h3>⛰️ Mount Mulanje</h3><p>Malawi's highest mountain (3,002m). Hiking, waterfalls, Sapitwa Peak, tea estates at the foot. Guides and porters available in Mulanje town.</p></div>
+<div class="card business">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mulanje_Mountain,_Malawi.jpg?width=800"
+         alt="Mount Mulanje, Malawi"
+         loading="lazy">
+    <h3>⛰️ Mount Mulanje</h3>
+    <p>Malawi's highest mountain (3,002m). Hiking, waterfalls, Sapitwa Peak, tea estates at the foot. Guides and porters available in Mulanje town.</p>
+</div>
 
-<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nyika_typical.jpg?width=800"><h3>🦁 Nyika National Park</h3><p>Rolling grasslands, zebras, leopards, orchids and the highest national park in Malawi. Perfect for safari and mountain biking.</p></div>
+<div class="card business">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nyika_typical.jpg?width=800"
+         alt="Nyika National Park landscape"
+         loading="lazy">
+    <h3>🦁 Nyika National Park</h3>
+    <p>Rolling grasslands, zebras, leopards, orchids and the highest national park in Malawi. Perfect for safari and mountain biking.</p>
+</div>
 
-<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Liwonde-Park.jpg?width=800"><h3>🐘 Liwonde National Park</h3><p>Elephants, hippos, crocodiles and bird watching on the Shire River. Boat safaris and game drives from Liwonde town.</p></div>
+<div class="card business">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Liwonde-Park.jpg?width=800"
+         alt="Liwonde National Park, Malawi"
+         loading="lazy">
+    <h3>🐘 Liwonde National Park</h3>
+    <p>Elephants, hippos, crocodiles and bird watching on the Shire River. Boat safaris and game drives from Liwonde town.</p>
+</div>
 
-<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zomba_Plateau.jpg?width=800"><h3>🌲 Zomba Plateau</h3><p>Cool forests, trout fishing, horse riding, waterfalls and views over Zomba town. Great for hiking and camping.</p></div>
+<div class="card business">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zomba_Plateau.jpg?width=800"
+         alt="Zomba Plateau, Malawi"
+         loading="lazy">
+    <h3>🌲 Zomba Plateau</h3>
+    <p>Cool forests, trout fishing, horse riding, waterfalls and views over Zomba town. Great for hiking and camping.</p>
+</div>
 
-<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Teeplantage_bei_Thyolo.jpg?width=800"><h3>🍃 Thyolo Tea Estates - Luchenza</h3><p>Endless green tea fields, Satemwa Tea Estate tours, tasting, and scenic drives. Visit the home of Malawi tea near Luchenza, Thyolo.</p></div>
-</div></section>
+<div class="card business">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Teeplantage_bei_Thyolo.jpg?width=800"
+         alt="Tea plantation in Thyolo, Malawi"
+         loading="lazy">
+    <h3>🍃 Thyolo Tea Estates - Luchenza</h3>
+    <p>Endless green tea fields, Satemwa Tea Estate tours, tasting, and scenic drives. Visit the home of Malawi tea near Luchenza, Thyolo.</p>
+</div>
 
 <section id="directory"><h2>Tourism Business Directory</h2>
 <form class="searchrow" method="get" action="/"><input name="q" value="{{q}}" placeholder="Search business, town or service">
