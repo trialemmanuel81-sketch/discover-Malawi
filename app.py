@@ -98,13 +98,17 @@ PUBLIC_TEMPLATE = """
 <h1>Discover the beauty of Malawi.</h1><p>Explore lakes, mountains, wildlife, culture and unforgettable adventures.</p>
 <a class="btn gold" href="#destinations">Explore Malawi</a> <a class="btn" href="#directory">Find Businesses</a></section>
 
-<section id="destinations"><h2>Explore Real Malawi Destinations</h2><div class="grid">
-<div class="card business"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=80"><h3>🏖️ Lake Malawi - Mangochi & Cape Maclear</h3><p>Crystal clear water, white sand beaches, snorkelling, kayaking and island trips to Mumbo Island. Best for honeymoon and family holidays.</p></div>
-<div class="card business"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"><h3>⛰️ Mount Mulanje</h3><p>Malawi's highest mountain (3,002m). Hiking, waterfalls, Sapitwa Peak, tea estates at the foot. Guides and porters available in Mulanje town.</p></div>
-<div class="card business"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80"><h3>🦁 Nyika National Park</h3><p>Rolling grasslands, zebras, leopards, orchids and the highest national park in Malawi. Perfect for safari and mountain biking.</p></div>
-<div class="card business"><img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=800&q=80"><h3>🐘 Liwonde National Park</h3><p>Elephants, hippos, crocodiles and bird watching on the Shire River. Boat safaris and game drives from Liwonde town.</p></div>
-<div class="card business"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80"><h3>🌲 Zomba Plateau</h3><p>Cool forests, trout fishing, horse riding, waterfalls and views over Zomba town. Great for hiking and camping.</p></div>
-<div class="card business"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80"><h3>🍃 Thyolo Tea Estates - Luchenza</h3><p>Endless green tea fields, Satemwa Tea Estate tours, tasting, and scenic drives. Visit the home of Malawi tea near Luchenza, Thyolo.</p></div>
+<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dugouts_on_Lake_Malawi.jpg?width=800"><h3>🏖️ Lake Malawi - Mangochi & Cape Maclear</h3><p>Crystal clear water, white sand beaches, snorkelling, kayaking and island trips to Mumbo Island. Best for honeymoon and family holidays.</p></div>
+
+<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mulanje_Mountain,_Malawi.jpg?width=800"><h3>⛰️ Mount Mulanje</h3><p>Malawi's highest mountain (3,002m). Hiking, waterfalls, Sapitwa Peak, tea estates at the foot. Guides and porters available in Mulanje town.</p></div>
+
+<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nyika_typical.jpg?width=800"><h3>🦁 Nyika National Park</h3><p>Rolling grasslands, zebras, leopards, orchids and the highest national park in Malawi. Perfect for safari and mountain biking.</p></div>
+
+<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Liwonde-Park.jpg?width=800"><h3>🐘 Liwonde National Park</h3><p>Elephants, hippos, crocodiles and bird watching on the Shire River. Boat safaris and game drives from Liwonde town.</p></div>
+
+<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zomba_Plateau.jpg?width=800"><h3>🌲 Zomba Plateau</h3><p>Cool forests, trout fishing, horse riding, waterfalls and views over Zomba town. Great for hiking and camping.</p></div>
+
+<div class="card business"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Teeplantage_bei_Thyolo.jpg?width=800"><h3>🍃 Thyolo Tea Estates - Luchenza</h3><p>Endless green tea fields, Satemwa Tea Estate tours, tasting, and scenic drives. Visit the home of Malawi tea near Luchenza, Thyolo.</p></div>
 </div></section>
 
 <section id="directory"><h2>Tourism Business Directory</h2>
