@@ -307,6 +307,63 @@ def backup():
     if not os.path.exists(DB): abort(404)
     return send_file(DB, as_attachment=True, download_name="discover_malawi_backup.db")
 
+@app.route("/admin/media/upload", methods=["POST"])
+@admin_required
+def upload_media():
+    check_csrf()
+
+    file = request.files.get("media_file")
+    title = clean(request.form.get("title"), 150)
+    description = clean(request.form.get("description"), 1000)
+    category = clean(request.form.get("category"), 100)
+    media_type = request.form.get("media_type", "").lower()
+
+    if not file or not file.filename or not title:
+        flash("Please provide a file and title.")
+        return redirect(url_for("dashboard"))
+
+    allowed = {
+        "image": ("jpg", "jpeg", "png", "webp"),
+        "video": ("mp4", "mov", "webm")
+    }
+
+    # CHANGED: safe if filename has no dot
+    extension = file.filename.rsplit(".", 1)[-1].lower() if "." in file.filename else ""
+
+    if media_type not in allowed or extension not in allowed[media_type]:
+        flash("Unsupported file type.")
+        return redirect(url_for("dashboard"))
+
+    try:
+        result = cloudinary.uploader.upload(
+            file,
+            resource_type=media_type,
+            folder="discover-malawi"
+        )
+
+        con = db()
+        con.execute("""
+            INSERT INTO media
+            (title, description, media_type, file_url, category, published)
+            VALUES (?, ?, ?, ?, ?, 0)
+        """, (
+            title,
+            description,
+            media_type,
+            result["secure_url"],
+            category
+        ))
+        con.commit()
+        con.close()
+
+        flash("Media uploaded successfully. It is not yet published.")
+
+    except Exception as e:
+        flash("Upload failed. Please try again.")
+        app.logger.exception("Media upload failed")
+
+    return redirect(url_for("dashboard"))
+
 @app.errorhandler(400)
 def bad_request(e): return "Bad request. Refresh and try again.", 400
 @app.errorhandler(404)
