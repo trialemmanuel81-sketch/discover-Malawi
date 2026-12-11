@@ -396,11 +396,20 @@ def upload_media():
     title = clean(request.form.get("title"), 150)
     description = clean(request.form.get("description"), 1000)
     category = clean(request.form.get("category"), 100)
-    media_type = request.form.get("media_type", "").lower()
+   media_type = request.form.get("media_type", "image").lower()
 
-    if not file or not file.filename or not title:
-        flash("Please provide a file and title.")
-        return redirect(url_for("dashboard"))
+# Keep original for Database, make safe copy for Cloudinary
+if media_type in ["image", "video", "raw", "auto"]:
+    cloudinary_type = media_type
+else:
+    cloudinary_type = "image"
+
+# Then use cloudinary_type here:
+result = cloudinary.uploader.upload(
+    file,
+    resource_type=cloudinary_type,
+    folder="discover-malawi"
+)
 
     allowed = {
         "image": ("jpg", "jpeg", "png", "webp"),
