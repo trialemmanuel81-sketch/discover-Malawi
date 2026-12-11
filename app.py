@@ -248,6 +248,48 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html><html><head><meta name="viewport" content
 <form method="post" action="/admin/payment/{{b.id}}"><input type="hidden" name="csrf" value="{{csrf}}"><label>Amount</label><input name="amount" type="number" value="{{b.price}}" min="0"><label>Reference</label><input name="reference" value="{{b.payment_reference or ''}}"><label>Expiry</label><input name="expiry" type="date" value="{{b.expiry_date or ''}}"><button>Save Payment</button></form>
 <form method="post" action="/admin/delete/{{b.id}}" onsubmit="return confirm('Delete?')"><input type="hidden" name="csrf" value="{{csrf}}"><button style="background:#a52222">Delete</button></form></td></tr>{% endfor %}
 </tbody></table></div></div>
+
+<div class="card"><h2>Media Manager</h2>
+<form method="POST" action="/admin/media/upload" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <input type="text" name="title" placeholder="Media title" required>
+  <textarea name="description" placeholder="Description"></textarea>
+  <input type="text" name="category" placeholder="e.g. Lake Malawi">
+  <select name="media_type" required>
+    <option value="image">Photo</option>
+    <option value="video">Video</option>
+  </select>
+  <input type="file" name="media_file" required>
+  <button type="submit">Upload Media</button>
+</form>
+
+<hr>
+<h3>All Media</h3>
+{% for m in media %}
+  <div style="border:1px solid #ddd; padding:10px; margin:10px 0;">
+    <b>{{ m["title"] }}</b> - {% if m["published"] %}✅ Published{% else %}⏳ Not Published{% endif %}<br>
+    {% if m["media_type"] == "image" %}
+      <img src="{{ m["file_url"] }}" width="250">
+    {% else %}
+      <video src="{{ m["file_url"] }}" width="250" controls></video>
+    {% endif %}
+    <br>
+    {% if not m["published"] %}
+    <form action="/admin/media/publish/{{ m['id'] }}" method="POST" style="display:inline;">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <button>Publish</button>
+    </form>
+    {% endif %}
+    <form action="/admin/media/delete/{{ m['id'] }}" method="POST" style="display:inline;">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <button>Delete</button>
+    </form>
+  </div>
+{% else %}
+  <p>No media yet.</p>
+{% endfor %}
+</div>
+
 <div class="card" id="add"><h2>Add Business Manually</h2><form method="post" action="/admin/add"><input type="hidden" name="csrf" value="{{csrf}}">
 <label>Business Name</label><input name="name" required><label>Category</label><select name="category"><option>Accommodation</option><option>Tour Operator</option><option>Transport</option><option>Restaurant</option><option>Activity</option><option>Other</option></select>
 <label>Location</label><input name="location" required><label>Phone</label><input name="phone"><label>Email</label><input name="email"><label>Description</label><textarea name="description"></textarea><label>Image URL</label><input name="image"><label>Package</label><select name="package"><option>Basic</option><option>Featured</option><option>Premium</option></select><label>Approve immediately?</label><select name="approved"><option value="1">Yes</option><option value="0">No</option></select><button>Add Business</button></form></div>
