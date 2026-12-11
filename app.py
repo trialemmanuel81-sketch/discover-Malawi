@@ -243,10 +243,10 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html><html><head><meta name="viewport" content
 <div class="card"><h2>Business Listings</h2><div style="overflow-x:auto"><table><thead><tr><th>Business</th><th>Category</th><th>Package</th><th>Approved</th><th>Payment</th><th>Featured</th><th>Expiry</th><th>Actions</th></tr></thead><tbody>
 {% for b in businesses %}<tr><td><b>{{b.name}}</b><br><span class="small">{{b.location}}</span></td><td>{{b.category}}</td><td>{{b.package}}<br>MWK {{b.price}}</td>
 <td>{{'Yes' if b.approved else 'No'}}</td><td>{{b.payment_status}}<br>{{b.payment_reference or ''}}</td><td>{{'⭐' if b.featured else '—'}}</td><td>{{b.expiry_date or 'Not set'}}</td><td>
-<form method="post" action="/admin/approve/{{b.id}}"><input type="hidden" name="csrf" value="{{csrf}}"><button>{{'Unapprove' if b.approved else 'Approve'}}</button></form>
-<form method="post" action="/admin/feature/{{b.id}}"><input type="hidden" name="csrf" value="{{csrf}}"><button class="gold">{{'Unfeature' if b.featured else 'Feature'}}</button></form>
-<form method="post" action="/admin/payment/{{b.id}}"><input type="hidden" name="csrf" value="{{csrf}}"><label>Amount</label><input name="amount" type="number" value="{{b.price}}" min="0"><label>Reference</label><input name="reference" value="{{b.payment_reference or ''}}"><label>Expiry</label><input name="expiry" type="date" value="{{b.expiry_date or ''}}"><button>Save Payment</button></form>
-<form method="post" action="/admin/delete/{{b.id}}" onsubmit="return confirm('Delete?')"><input type="hidden" name="csrf" value="{{csrf}}"><button style="background:#a52222">Delete</button></form></td></tr>{% endfor %}
+<form method="post" action="/admin/approve/{{b.id}}"><input type="hidden" name="csrf" value="{{csrf_token}}"><button>{{'Unapprove' if b.approved else 'Approve'}}</button></form>
+<form method="post" action="/admin/feature/{{b.id}}"><input type="hidden" name="csrf" value="{{csrf_token}}"><button class="gold">{{'Unfeature' if b.featured else 'Feature'}}</button></form>
+<form method="post" action="/admin/payment/{{b.id}}"><input type="hidden" name="csrf" value="{{csrf_token}}"><label>Amount</label><input name="amount" type="number" value="{{b.price}}" min="0"><label>Reference</label><input name="reference" value="{{b.payment_reference or ''}}"><label>Expiry</label><input name="expiry" type="date" value="{{b.expiry_date or ''}}"><button>Save Payment</button></form>
+<form method="post" action="/admin/delete/{{b.id}}" onsubmit="return confirm('Delete?')"><input type="hidden" name="csrf" value="{{csrf_token}}"><button style="background:#a52222">Delete</button></form></td></tr>{% endfor %}
 </tbody></table></div></div>
 
 <div class="card" style="background:#fff; border-radius:20px; padding:24px; border-top:5px solid #C9A227; box-shadow:0 10px 30px rgba(0,0,0,0.15);">
@@ -254,7 +254,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html><html><head><meta name="viewport" content
   <p style="color:#0F5132; margin:5px 0 20px 0;">Upload photos and videos for Discover Malawi</p>
 
   <form method="POST" action="/admin/media/upload" enctype="multipart/form-data">
-    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
       <div>
