@@ -250,8 +250,8 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html><html><head><meta name="viewport" content
 </tbody></table></div></div>
 
 <div class="card" style="background:#fff; border-radius:20px; padding:24px; border-top:5px solid #C9A227; box-shadow:0 10px 30px rgba(0,0,0,0.15);">
-  <h2 style="margin:0; color:#0F2A1D; font-size:26px;">📸 Media Manager</h2>
-  <p style="color:#888; margin:5px 0 20px 0;">Upload photos and videos for Discover Malawi</p>
+  <h2 style="margin:0; color:#1A7A4A; font-size:26px;">📸 Media Manager</h2>
+  <p style="color:#0F5132; margin:5px 0 20px 0;">Upload photos and videos for Discover Malawi</p>
 
   <form method="POST" action="/admin/media/upload" enctype="multipart/form-data">
     <input type="hidden" name="csrf_token" value="{{ csrf }}">
