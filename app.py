@@ -7,6 +7,8 @@
 import os
 import sqlite3
 import secrets
+import cloudinary
+import cloudinary.uploader
 import hmac
 from datetime import date
 from functools import wraps
@@ -15,7 +17,12 @@ from flask import Flask, request, redirect, url_for, session, flash, render_temp
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
-
+cloudinary.config(
+    cloud_name=os.environ.get("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.environ.get("CLOUDINARY_API_KEY"),
+    api_secret=os.environ.get("CLOUDINARY_API_SECRET"),
+    secure=True
+)
 if not app.secret_key or not ADMIN_PASSWORD:
     raise RuntimeError("Set SECRET_KEY and ADMIN_PASSWORD env vars before starting.")
 
@@ -34,16 +41,16 @@ def db():
 
 def init_db():
     con = db()
-    con.execute("""CREATE TABLE IF NOT EXISTS businesses(
-        id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, category TEXT NOT NULL,
-        location TEXT NOT NULL, phone TEXT, email TEXT, description TEXT, image TEXT,
-        package TEXT DEFAULT 'Basic', price INTEGER DEFAULT 0, approved INTEGER DEFAULT 0,
-        featured INTEGER DEFAULT 0, payment_status TEXT DEFAULT 'Unpaid',
-        payment_reference TEXT, expiry_date TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
-    con.execute("""CREATE TABLE IF NOT EXISTS payments(
-        id INTEGER PRIMARY KEY AUTOINCREMENT, business_id INTEGER, business_name TEXT,
-        amount INTEGER NOT NULL, reference TEXT, payment_date TEXT, notes TEXT,
-        FOREIGN KEY(business_id) REFERENCES businesses(id))""")
+    con.execute("""CREATE TABLE IF NOT EXISTS media(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL,
+        description TEXT,
+        media_type TEXT NOT NULL,
+        file_url TEXT NOT NULL,
+        category TEXT,
+        published INTEGER DEFAULT 0,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )""")
     con.commit(); con.close()
 init_db()
 
