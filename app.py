@@ -313,12 +313,12 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html><html><head><meta name="viewport" content
     <div style="display:flex; flex-direction:column; gap:6px;">
       {% if not m["published"] %}
       <form action="/admin/media/publish/{{ m['id'] }}" method="POST">
-        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <button style="background:#fff; color:#0F2A1D; border:1px solid #0F2A1D; padding:8px 14px; border-radius:20px; font-weight:700; cursor:pointer; width:100%;">Publish</button>
       </form>
       {% endif %}
       <form action="/admin/media/delete/{{ m['id'] }}" method="POST" onsubmit="return confirm('Delete this?')">
-        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <button style="background:#fff; color:#C0392B; border:1px solid #C0392B; padding:8px 14px; border-radius:20px; font-weight:700; cursor:pointer; width:100%;">Delete</button>
       </form>
     </div>
