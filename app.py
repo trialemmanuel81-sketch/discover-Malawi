@@ -122,8 +122,7 @@ PUBLIC_TEMPLATE = """
 </div>
 
 <div class="card business">
-    <img srs="https://commons.wikimedia.org/wiki/Special:FilePath/Elephants_in_Liwonde_National_Park.JPG?width=800
-         alt="Liwonde National Park, Malawi"
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Liwonde-Park.jpg?width=800" alt="Liwonde National Park">
          loading="lazy">
     <h3>🐘 Liwonde National Park</h3>
     <p>Elephants, hippos, crocodiles and bird watching on the Shire River. Boat safaris and game drives from Liwonde town.</p>
