@@ -249,45 +249,83 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html><html><head><meta name="viewport" content
 <form method="post" action="/admin/delete/{{b.id}}" onsubmit="return confirm('Delete?')"><input type="hidden" name="csrf" value="{{csrf}}"><button style="background:#a52222">Delete</button></form></td></tr>{% endfor %}
 </tbody></table></div></div>
 
-<div class="card"><h2>Media Manager</h2>
-<form method="POST" action="/admin/media/upload" enctype="multipart/form-data">
-  <input type="hidden" name="csrf_token" value="{{ csrf }}">
-  <input type="text" name="title" placeholder="Media title" required>
-  <textarea name="description" placeholder="Description"></textarea>
-  <input type="text" name="category" placeholder="e.g. Lake Malawi">
-  <select name="media_type" required>
-    <option value="image">Photo</option>
-    <option value="video">Video</option>
-  </select>
-  <input type="file" name="media_file" required>
-  <button type="submit">Upload Media</button>
-</form>
+<div class="card" style="background:#fff; border-radius:20px; padding:24px; border-top:5px solid #C9A227; box-shadow:0 10px 30px rgba(0,0,0,0.15);">
+  <h2 style="margin:0; color:#0F2A1D; font-size:26px;">📸 Media Manager</h2>
+  <p style="color:#888; margin:5px 0 20px 0;">Upload photos and videos for Discover Malawi</p>
 
-<hr>
-<h3>All Media</h3>
-{% for m in media %}
-  <div style="border:1px solid #ddd; padding:10px; margin:10px 0;">
-    <b>{{ m["title"] }}</b> - {% if m["published"] %}✅ Published{% else %}⏳ Not Published{% endif %}<br>
+  <form method="POST" action="/admin/media/upload" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+      <div>
+        <label style="font-weight:700; color:#0F2A1D;">Media Title</label>
+        <input type="text" name="title" required placeholder="Sunrise at Lake Malawi" style="width:100%; padding:14px; border-radius:12px; border:2px solid #E8E8E8; margin-top:6px; font-size:15px;">
+      </div>
+      <div>
+        <label style="font-weight:700; color:#0F2A1D;">Category / Destination</label>
+        <input type="text" name="category" placeholder="e.g. Lake Malawi" style="width:100%; padding:14px; border-radius:12px; border:2px solid #E8E8E8; margin-top:6px; font-size:15px;">
+      </div>
+    </div>
+
+    <div style="margin-top:14px;">
+      <label style="font-weight:700; color:#0F2A1D;">Description</label>
+      <textarea name="description" placeholder="Capture the serene sunrise over the lake..." style="width:100%; padding:14px; border-radius:12px; border:2px solid #E8E8E8; margin-top:6px; font-size:15px; min-height:70px;"></textarea>
+    </div>
+
+    <div style="margin-top:14px;">
+      <label style="font-weight:700; color:#0F2A1D;">Media Type</label>
+      <select name="media_type" required style="width:100%; padding:14px; border-radius:12px; border:2px solid #E8E8E8; margin-top:6px; font-size:15px; background:#F9F9F9;">
+        <option value="image">🖼️ Photo</option>
+        <option value="video">🎥 Video</option>
+      </select>
+    </div>
+
+    <div style="border:2px dashed #C9A227; border-radius:12px; padding:20px; text-align:center; background:#FFFDF0; margin:18px 0;">
+      <div style="font-size:32px;">☁️</div>
+      <div style="color:#8A6D00; font-weight:700; margin:6px 0;">Click to choose file</div>
+      <input type="file" name="media_file" required style="border:none; padding:0;">
+      <div style="color:#999; font-size:12px; margin-top:6px;">JPG, PNG, MP4 up to 50MB</div>
+    </div>
+
+    <button type="submit" style="width:100%; background:linear-gradient(135deg,#E8C547,#C9A227); color:#0F2A1D; border:none; padding:15px; border-radius:30px; font-size:17px; font-weight:800; cursor:pointer; box-shadow:0 5px 15px rgba(201,162,39,0.4);">⬆️ Upload Media</button>
+  </form>
+
+  <hr style="margin:25px 0; border:none; border-top:1px solid #eee;">
+
+  <h3 style="color:#0F2A1D; margin:0 0 12px 0;">🖼️ All Media</h3>
+
+  {% for m in media %}
+  <div style="background:#F9F9F9; border-radius:14px; padding:14px; margin:12px 0; display:flex; gap:12px; align-items:center;">
     {% if m["media_type"] == "image" %}
-      <img src="{{ m["file_url"] }}" width="250">
+      <img src="{{ m["file_url"] }}" style="width:90px; height:90px; object-fit:cover; border-radius:10px;">
     {% else %}
-      <video src="{{ m["file_url"] }}" width="250" controls></video>
+      <video src="{{ m["file_url"] }}" style="width:90px; height:90px; object-fit:cover; border-radius:10px;" controls></video>
     {% endif %}
-    <br>
-    {% if not m["published"] %}
-    <form action="/admin/media/publish/{{ m['id'] }}" method="POST" style="display:inline;">
-      <input type="hidden" name="csrf_token" value="{{ csrf }}">
-      <button>Publish</button>
-    </form>
-    {% endif %}
-    <form action="/admin/media/delete/{{ m['id'] }}" method="POST" style="display:inline;">
-      <input type="hidden" name="csrf_token" value="{{ csrf }}">
-      <button>Delete</button>
-    </form>
+    <div style="flex:1;">
+      <b style="color:#0F2A1D; font-size:16px;">{{ m["title"] }}</b><br>
+      <span style="font-size:13px; color:#888;">{{ m["category"] }}</span><br>
+      {% if m["published"] %}
+        <span style="background:#D4EFDF; color:#0F5132; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:700;">✅ Published</span>
+      {% else %}
+        <span style="background:#FFF3C4; color:#8A6D00; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:700;">⏳ Not Published</span>
+      {% endif %}
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      {% if not m["published"] %}
+      <form action="/admin/media/publish/{{ m['id'] }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <button style="background:#fff; color:#0F2A1D; border:1px solid #0F2A1D; padding:8px 14px; border-radius:20px; font-weight:700; cursor:pointer; width:100%;">Publish</button>
+      </form>
+      {% endif %}
+      <form action="/admin/media/delete/{{ m['id'] }}" method="POST" onsubmit="return confirm('Delete this?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <button style="background:#fff; color:#C0392B; border:1px solid #C0392B; padding:8px 14px; border-radius:20px; font-weight:700; cursor:pointer; width:100%;">Delete</button>
+      </form>
+    </div>
   </div>
-{% else %}
-  <p>No media yet.</p>
-{% endfor %}
+  {% else %}
+    <p style="color:#888; text-align:center;">No media yet. Upload your first photo above 👆</p>
+  {% endfor %}
 </div>
 
 <div class="card" id="add"><h2>Add Business Manually</h2><form method="post" action="/admin/add"><input type="hidden" name="csrf" value="{{csrf}}">
